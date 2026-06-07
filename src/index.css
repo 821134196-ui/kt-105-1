@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-ink-900 font-sans text-ink-400 antialiased;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  *::selection {
+    @apply bg-hi/30;
+  }
+  input[type="color"] {
+    @apply cursor-pointer;
+  }
+  input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+  input[type="color"]::-webkit-color-swatch {
+    border: none;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply relative border border-ink-700 bg-ink-800/60 backdrop-blur;
+  }
+  .panel-title {
+    @apply px-4 py-3 border-b border-ink-700 flex items-center justify-between;
+  }
+  .panel-body {
+    @apply p-4;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-3 py-1.5 text-xs font-mono uppercase tracking-wider border border-ink-600 bg-ink-800 text-ink-400 transition-all duration-150;
+  }
+  .btn:hover {
+    @apply bg-ink-700 text-white border-ink-500 -translate-y-[1px] shadow-press;
+  }
+  .btn:active {
+    @apply translate-y-0;
+  }
+  .btn-primary {
+    @apply border-accent text-accent;
+  }
+  .btn-primary:hover {
+    @apply bg-accent/20;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider border;
+  }
+  .chip-pass {
+    @apply border-pass text-pass bg-pass/10;
+  }
+  .chip-fail {
+    @apply border-fail text-fail bg-fail/10;
+  }
+  .chip-warn {
+    @apply border-warn text-warn bg-warn/10;
+  }
+  .input {
+    @apply w-full bg-ink-900 border border-ink-700 px-2 py-1 font-mono text-sm text-white outline-none focus:border-accent transition-colors;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 8px 8px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #404040;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #737373;
+  }
+}
